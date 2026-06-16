@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: oklch(0.987 0.006 80);
+  color: oklch(0.26 0.018 264);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* drafting-paper grid — resolution-independent, sits behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, oklch(0.91 0.008 78) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.91 0.008 78) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 35%, transparent 92%);
+  mask-image: radial-gradient(120% 100% at 50% 0%, #000 35%, transparent 92%);
+  opacity: 0.55;
+}
+
+::selection {
+  background: oklch(0.95 0.035 38);
+  color: oklch(0.46 0.17 31);
+}
